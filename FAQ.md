@@ -1,8 +1,29 @@
+## Table of Contents
+<!-- @import "[TOC]" {cmd="toc" depthFrom=1 depthTo=6 orderedList=false} -->
+
+<!-- code_chunk_output -->
+
+- [Table of Contents](#table-of-contents)
+- [How do I install a python package into the LibreOffice Environment?](#how-do-i-install-a-python-package-into-the-libreoffice-environment)
+- [What is the difference between macro mode and app mode?](#what-is-the-difference-between-macro-mode-and-app-mode)
+- [Why is there a pyproject.toml file?](#why-is-there-a-pyprojecttoml-file)
+- [Whats the difference between installing python packages via toml file vs requirements file?](#whats-the-difference-between-installing-python-packages-via-toml-file-vs-requirements-file)
+- [What is the VS Browser?](#what-is-the-vs-browser)
+- [Can I run this project outside of a container?](#can-i-run-this-project-outside-of-a-container)
+- [Do I need to install project dependencies locally?](#do-i-need-to-install-project-dependencies-locally)
+- [How do I add an extension to Containerized LibreOffice?](#how-do-i-add-an-extension-to-containerized-libreoffice)
+- [Can I rename the app directory?](#can-i-rename-the-app-directory)
+- [Can I package my project using poetry?](#can-i-package-my-project-using-poetry)
+- [Can I run poetry install on my local machine?](#can-i-run-poetry-install-on-my-local-machine)
+
+<!-- /code_chunk_output -->
+
 ## How do I install a python package into the LibreOffice Environment?
 
 Both App Mode and Macro Mode have provisions for installing python packages.
 In the `.devcontainer/app_mode` or `.devcontainer/macro_mode` open the `local_res/req` directory and there a file named `requirements.txt` can be placed.
 Simply add your desired python packages to the requirements text file. Rebuild the container for the new packages to be installed.
+[Back to Top](#table-of-contents)
 
 ## What is the difference between macro mode and app mode?
 
@@ -11,15 +32,17 @@ Macro mode is a simple way of just editing a script that is intended to be only 
 App mode is much more comprehensive and is configured in such a way to allow for real time debugging and testing. This is the recommended way to run your project.
 
 In both cases the python files in the `macro` directory are directly available in the LibreOffice Macros. If the macro is edited and then run in LibreOffice the results are immediate. No need to restart LibreOffice to have changes take effect.
+[Back to Top](#table-of-contents)
 
 ![image](https://github.com/Amourspirit/live-libreoffice-python/assets/4193389/e438f3ae-c594-42bd-84c6-e19cc6145855)
 
 
-## Why is there a `pyproject.toml` file?
+## Why is there a pyproject.toml file?
 
 This project uses [poetry](https://python-poetry.org/) for managing packages for your local project. You may have other dependencies that you need for your project.
 For instance to add type stubs for LibreOffice [Access2Base](https://github.com/LibreOffice/core/tree/master/wizards/source/access2base) the command is `poetry add types-access2base`.
 When the development container is started all dependencies in the `pyproject.toml` file are automatically added to the virtual environment.
+[Back to Top](#table-of-contents)
 
 ## Whats the difference between installing python packages via toml file vs requirements file?
 
@@ -54,12 +77,16 @@ Runtime Python Paths for LibreOffice started manually in Development Container.
 ]
 ```
 
+[Back to Top](#table-of-contents)
+
 ## What is the VS Browser?
 
 The [Vs Browser](https://marketplace.visualstudio.com/items?itemName=Phu1237.vs-browser) is an extension for Vs Code. In this case It allows LibreOffice to be run in Vs Code.
 Running LibreOffice inside the Vs Browser extension has some limitations. Some of the features offered by Kasm VNC are not available while running LibreOffice in the VS Browser such as copy and paste. LibreOffice can also be used in a standard browser and there is no dependency on the Vs Browser extension. If you need to access copy and paste then use your normal web browser.
 
 One nice feature of Vs Browser is it also works when running your project in a GitHub Codespace via a web browser.
+
+[Back to Top](#table-of-contents)
 
 ## Can I run this project outside of a container?
 
@@ -77,6 +104,8 @@ If you need to install dependencies directly into LibreOffice see these [guides]
 See Also OOO Development Tools's [Dev Docs](https://python-ooo-dev-tools.readthedocs.io/en/latest/dev_docs/dev_notes.html)
 Note that it is recommended to run your project as a Development Container because removes all this extra configuration.
 
+[Back to Top](#table-of-contents)
+
 ## Do I need to install project dependencies locally?
 
 No, not unless you plan on running you project without a container ( not recommended ).
@@ -85,6 +114,8 @@ When container is built all dependencies are automatically installed. If you nee
 
 See also [Can I run poetry install on my local machine?](#can-i-run-poetry-install-on-my-local-machine)
 
+[Back to Top](#table-of-contents)
+
 ## How do I add an extension to Containerized LibreOffice?
 
 Extensions ( `oxt` files) placed in the `.devcontainer/res/ext` directory will automatically be installed when the container is built.
@@ -92,6 +123,7 @@ See also [LibreOffice Extensions](https://extensions.libreoffice.org/).
 Note some extension may cause minor startup issues. I noticed with the MRI extension LibreOffice sometimes has to be opened a second time before it actually starts. The first time it appeared like it would start but did no. This is only after a fresh rebuild of the container.
 
 ## Can I rename the app directory?
+
 Yes, the `app` directory can be renamed.
 If you are planing on packaging your project when poetry the `pyproject.toml` also need to have the `packages -> include` name updated to match the new directory name.
 
@@ -101,9 +133,11 @@ If you are planing on packaging your project when poetry the `pyproject.toml` al
 license = "MIT"
 readme = "README.md"
 packages = [
-    { include = "My_Awsome_App" }
+    { include = "My_Awesome_App" }
 ]
 ```
+
+[Back to Top](#table-of-contents)
 
 ## Can I package my project using poetry?
 
@@ -111,19 +145,20 @@ Yes, rename the `app` directory should be renamed to the package name you want f
 then update the `[tool.poetry]` section of the `pyproject.toml` to match your project information.
 Running `poetry build` will create a packaged version of your app in a newly created directory named `dist` (excluded from git source control).
 Once your poetry is properly configure to publish then you can run `poetry publish` to publish your package to a package index such as [pypi.org](https://pypi.org/).
-See also [[#Can I rename the app directory?]]
+See also [Can I rename the app directory?](#can-i-rename-the-app-directory)
 
 Awesome example:
+
 ```toml
 [tool.poetry]
 name = "My Awesome Package"
 version = "0.1.0"
-description = "Just Awsome"
+description = "Just Awesome"
 authors = ["Awesome Coder <awesome_coder@domain.com>"]
 license = "MIT"
 readme = "README.md"
 packages = [
-    { include = "awsome" }
+    { include = "awesome" }
 ]
 ```
 
@@ -134,4 +169,6 @@ When the development container is started it will create it own directory for `.
 
 Because the `pyproject.toml` file is reflected in and out of the development it means `poetry install` can be run to ensure all packages are installed in any state.
 
-See also [[#Do I need to install project dependencies locally?]]
+See also [Do I need to install project dependencies locally?](#do-i-need-to-install-project-dependencies-locally)
+
+[Back to Top](#table-of-contents)
