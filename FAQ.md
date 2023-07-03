@@ -83,7 +83,7 @@ No, not unless you plan on running you project without a container ( not recomme
 
 When container is built all dependencies are automatically installed. If you need to add a dependency then the recommended way is to start the Development Container and then do a `poetry add <some_package>`. Any packages added in this manor will persist when the container is restarted or rebuilt.
 
-See also [[#Can I run poetry install on my local machine?]]
+See also [Can I run poetry install on my local machine?](#can-i-run-poetry-install-on-my-local-machine)
 
 ## How do I add an extension to Containerized LibreOffice?
 
