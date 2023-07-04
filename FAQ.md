@@ -1,20 +1,25 @@
 ## Table of Contents
-<!-- @import "[TOC]" {cmd="toc" depthFrom=1 depthTo=6 orderedList=false} -->
+<!-- @import "[TOC]" {cmd="toc" depthFrom=1 depthTo=2 orderedList=false} -->
 
 <!-- code_chunk_output -->
 
-- [Table of Contents](#table-of-contents)
-- [How do I install a python package into the LibreOffice Environment?](#how-do-i-install-a-python-package-into-the-libreoffice-environment)
-- [What is the difference between macro mode and app mode?](#what-is-the-difference-between-macro-mode-and-app-mode)
-- [Why is there a pyproject.toml file?](#why-is-there-a-pyprojecttoml-file)
-- [Whats the difference between installing python packages via toml file vs requirements file?](#whats-the-difference-between-installing-python-packages-via-toml-file-vs-requirements-file)
-- [What is the VS Browser?](#what-is-the-vs-browser)
-- [Can I run this project outside of a container?](#can-i-run-this-project-outside-of-a-container)
-- [Do I need to install project dependencies locally?](#do-i-need-to-install-project-dependencies-locally)
-- [How do I add an extension to Containerized LibreOffice?](#how-do-i-add-an-extension-to-containerized-libreoffice)
-- [Can I rename the app directory?](#can-i-rename-the-app-directory)
-- [Can I package my project using poetry?](#can-i-package-my-project-using-poetry)
-- [Can I run poetry install on my local machine?](#can-i-run-poetry-install-on-my-local-machine)
+  - [Table of Contents](#table-of-contents)
+  - [How do I install a python package into the LibreOffice Environment?](#how-do-i-install-a-python-package-into-the-libreoffice-environment)
+  - [What is the difference between macro mode and app mode?](#what-is-the-difference-between-macro-mode-and-app-mode)
+  - [Why is there a pyproject.toml file?](#why-is-there-a-pyprojecttoml-file)
+  - [Whats the difference between installing python packages via toml file vs requirements file?](#whats-the-difference-between-installing-python-packages-via-toml-file-vs-requirements-file)
+  - [What is the VS Browser?](#what-is-the-vs-browser)
+  - [Can I run this project outside of a container?](#can-i-run-this-project-outside-of-a-container)
+  - [Do I need to install project dependencies locally?](#do-i-need-to-install-project-dependencies-locally)
+  - [How do I add an extension to Containerized LibreOffice?](#how-do-i-add-an-extension-to-containerized-libreoffice)
+  - [Can I rename the app directory?](#can-i-rename-the-app-directory)
+  - [Can I package my project using poetry?](#can-i-package-my-project-using-poetry)
+  - [Can I run poetry install on my local machine?](#can-i-run-poetry-install-on-my-local-machine)
+  - [How do I run my project?](#how-do-i-run-my-project)
+  - [How do I debug my project?](#how-do-i-debug-my-project)
+  - [How do I run tests?](#how-do-i-run-tests)
+- [How do I run my project in a GitHub Codespace?](#how-do-i-run-my-project-in-a-github-codespace)
+  - [How do I update the python packages?](#how-do-i-update-the-python-packages)
 
 <!-- /code_chunk_output -->
 
@@ -23,6 +28,7 @@
 Both App Mode and Macro Mode have provisions for installing python packages.
 In the `.devcontainer/app_mode` or `.devcontainer/macro_mode` open the `local_res/req` directory and there a file named `requirements.txt` can be placed.
 Simply add your desired python packages to the requirements text file. Rebuild the container for the new packages to be installed.
+
 [Back to Top](#table-of-contents)
 
 ## What is the difference between macro mode and app mode?
@@ -32,6 +38,7 @@ Macro mode is a simple way of just editing a script that is intended to be only 
 App mode is much more comprehensive and is configured in such a way to allow for real time debugging and testing. This is the recommended way to run your project.
 
 In both cases the python files in the `macro` directory are directly available in the LibreOffice Macros. If the macro is edited and then run in LibreOffice the results are immediate. No need to restart LibreOffice to have changes take effect.
+
 [Back to Top](#table-of-contents)
 
 ![image](https://github.com/Amourspirit/live-libreoffice-python/assets/4193389/e438f3ae-c594-42bd-84c6-e19cc6145855)
@@ -42,6 +49,7 @@ In both cases the python files in the `macro` directory are directly available i
 This project uses [poetry](https://python-poetry.org/) for managing packages for your local project. You may have other dependencies that you need for your project.
 For instance to add type stubs for LibreOffice [Access2Base](https://github.com/LibreOffice/core/tree/master/wizards/source/access2base) the command is `poetry add types-access2base`.
 When the development container is started all dependencies in the `pyproject.toml` file are automatically added to the virtual environment.
+
 [Back to Top](#table-of-contents)
 
 ## Whats the difference between installing python packages via toml file vs requirements file?
@@ -122,6 +130,8 @@ Extensions ( `oxt` files) placed in the `.devcontainer/res/ext` directory will a
 See also [LibreOffice Extensions](https://extensions.libreoffice.org/).
 Note some extension may cause minor startup issues. I noticed with the MRI extension LibreOffice sometimes has to be opened a second time before it actually starts. The first time it appeared like it would start but did no. This is only after a fresh rebuild of the container.
 
+[Back to Top](#table-of-contents)
+
 ## Can I rename the app directory?
 
 Yes, the `app` directory can be renamed.
@@ -170,5 +180,48 @@ When the development container is started it will create it own directory for `.
 Because the `pyproject.toml` file is reflected in and out of the development it means `poetry install` can be run to ensure all packages are installed in any state.
 
 See also [Do I need to install project dependencies locally?](#do-i-need-to-install-project-dependencies-locally)
+
+## How do I run my project?
+
+...
+
+[Back to Top](#table-of-contents)
+
+## How do I debug my project?
+
+...
+
+[Back to Top](#table-of-contents)
+
+## How do I run tests?
+
+...
+
+[Back to Top](#table-of-contents)
+
+
+# How do I run my project in a GitHub Codespace?
+
+...
+
+[Back to Top](#table-of-contents)
+
+
+## How do I update the python packages?
+
+Packages are managed by [poetry](https://python-poetry.org/). To update packages run `poetry update` in the root directory of running container.
+
+```bash
+(libreoffice python template-py3.11) root ➜ /workspace/libreoffice_python_app (container) 
+$ poetry update
+Updating dependencies
+Resolving dependencies... (2.2s)
+
+Package operations: 0 installs, 1 update, 0 removals
+
+  • Updating ooo-dev-tools (0.11.10 /workspace/libreoffice_python_app -> 0.11.10)
+
+Writing lock file
+```
 
 [Back to Top](#table-of-contents)
