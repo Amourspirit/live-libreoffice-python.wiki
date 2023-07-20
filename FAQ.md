@@ -3,23 +3,24 @@
 
 <!-- code_chunk_output -->
 
-  - [Table of Contents](#table-of-contents)
-  - [How do I install a python package into the LibreOffice Environment?](#how-do-i-install-a-python-package-into-the-libreoffice-environment)
-  - [What is the difference between macro mode and app mode?](#what-is-the-difference-between-macro-mode-and-app-mode)
-  - [Why is there a pyproject.toml file?](#why-is-there-a-pyprojecttoml-file)
-  - [Whats the difference between installing python packages via toml file vs requirements file?](#whats-the-difference-between-installing-python-packages-via-toml-file-vs-requirements-file)
-  - [What is the VS Browser?](#what-is-the-vs-browser)
-  - [Can I run this project outside of a container?](#can-i-run-this-project-outside-of-a-container)
-  - [Do I need to install project dependencies locally?](#do-i-need-to-install-project-dependencies-locally)
-  - [How do I add an extension to Containerized LibreOffice?](#how-do-i-add-an-extension-to-containerized-libreoffice)
-  - [Can I rename the app directory?](#can-i-rename-the-app-directory)
-  - [Can I package my project using poetry?](#can-i-package-my-project-using-poetry)
-  - [Can I run poetry install on my local machine?](#can-i-run-poetry-install-on-my-local-machine)
-  - [How do I run my project?](#how-do-i-run-my-project)
-  - [How do I debug my project?](#how-do-i-debug-my-project)
-  - [How do I run tests?](#how-do-i-run-tests)
+- [Table of Contents](#table-of-contents)
+- [How do I install a python package into the LibreOffice Environment?](#how-do-i-install-a-python-package-into-the-libreoffice-environment)
+- [What the macro directory for?](#what-the-macro-directory-for)
+- [Why is there a pyproject.toml file?](#why-is-there-a-pyprojecttoml-file)
+- [Whats the difference between installing python packages via toml file vs requirements file?](#whats-the-difference-between-installing-python-packages-via-toml-file-vs-requirements-file)
+- [What is the VS Browser?](#what-is-the-vs-browser)
+- [How do I access the LibreOffice in a GitHub Codespace?](#how-do-i-access-the-libreoffice-in-a-github-codespace)
+- [Can I run this project outside of a container?](#can-i-run-this-project-outside-of-a-container)
+- [Do I need to install project dependencies locally?](#do-i-need-to-install-project-dependencies-locally)
+- [How do I add an extension to Containerized LibreOffice?](#how-do-i-add-an-extension-to-containerized-libreoffice)
+- [Can I rename the app directory?](#can-i-rename-the-app-directory)
+- [Can I package my project using poetry?](#can-i-package-my-project-using-poetry)
+- [Can I run poetry install on my local machine?](#can-i-run-poetry-install-on-my-local-machine)
+- [How do I run my project?](#how-do-i-run-my-project)
+- [How do I debug my project?](#how-do-i-debug-my-project)
+- [How do I run tests?](#how-do-i-run-tests)
 - [How do I run my project in a GitHub Codespace?](#how-do-i-run-my-project-in-a-github-codespace)
-  - [How do I update the python packages?](#how-do-i-update-the-python-packages)
+- [How do I update the python packages?](#how-do-i-update-the-python-packages)
 
 <!-- /code_chunk_output -->
 
@@ -31,17 +32,17 @@ Simply add your desired python packages to the requirements text file. Rebuild t
 
 [Back to Top](#table-of-contents)
 
-## What is the difference between macro mode and app mode?
+## What the macro directory for?
 
-Macro mode is a simple way of just editing a script that is intended to be only a single script macro. Macro Mode uses a specific version of Python as its base and LibreOffice runs in a separate container. In most all cases it is recommended to run in App Mode.
+The python files in the `macro` directory are directly available in the LibreOffice Macros. If the macro is edited in Vs Code and then run in LibreOffice the results are immediate. No need to restart LibreOffice to have changes take effect.
 
-App mode is much more comprehensive and is configured in such a way to allow for real time debugging and testing. This is the recommended way to run your project.
+The code in the `macro` directory can not be launched from Vs Code. It must be launched from LibreOffice.
 
-In both cases the python files in the `macro` directory are directly available in the LibreOffice Macros. If the macro is edited and then run in LibreOffice the results are immediate. No need to restart LibreOffice to have changes take effect.
+Using the `macro` directory has some limitations. The python files in the `macro` directory are not available to the Vs Code debugger.
 
 [Back to Top](#table-of-contents)
 
-![image](https://github.com/Amourspirit/live-libreoffice-python/assets/4193389/e438f3ae-c594-42bd-84c6-e19cc6145855)
+![image](https://github.com/Amourspirit/live-libreoffice-python/assets/4193389/47d8ee3c-6796-403b-baba-10db53aacd54)
 
 
 ## Why is there a pyproject.toml file?
@@ -95,6 +96,23 @@ Running LibreOffice inside the Vs Browser extension has some limitations. Some o
 One nice feature of Vs Browser is it also works when running your project in a GitHub Codespace via a web browser.
 
 [Back to Top](#table-of-contents)
+
+## How do I access the LibreOffice in a GitHub Codespace?
+
+When running your project in a GitHub Codespace you can access LibreOffice via the Vs Browser extension. The Vs Browser extension is installed by default in all GitHub Codespaces. 
+
+However in a Codespace the `http://localhost:3002` address will not be directly available.
+
+Codespace automatically creates port forwarding for port `3002` and therefore the `http://localhost:3002` address is not directly available. Instead the LibreOffice browser address is locates in the ports section of the Codespace. If you don't see the ports try the `Ctl+\`` (control backtick) shortcut to open the terminal. The ports section is located at the as a separate tab.
+
+Find then entry in the ports listed as `LibreOffice http server 3002`, then under the local address column, click the `Open in Browser` link to open LibreOffice in a new browser tab or alternatively copy the address and paste it into the VS browser.
+
+Codespace automatic port forwarding:
+
+![image](https://github.com/Amourspirit/live-libreoffice-python/assets/4193389/4ee161cf-ce30-4619-aa46-5e09ce89fada)
+
+If you open up a codespace in VS Code that `http://localhost:3002` address may be be available; However, it it not recommended to use that address because it sometime does not display the LibreOffice window correctly. Instead use the port forwarding address as mentioned above
+
 
 ## Can I run this project outside of a container?
 
@@ -200,7 +218,7 @@ See also [Do I need to install project dependencies locally?](#do-i-need-to-inst
 [Back to Top](#table-of-contents)
 
 
-# How do I run my project in a GitHub Codespace?
+## How do I run my project in a GitHub Codespace?
 
 ...
 

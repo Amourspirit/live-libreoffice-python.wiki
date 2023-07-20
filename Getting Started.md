@@ -1,4 +1,20 @@
-# Getting Started
+## Table of Contents
+
+<!-- @import "[TOC]" {cmd="toc" depthFrom=1 depthTo=6 orderedList=false} -->
+
+<!-- code_chunk_output -->
+
+- [Table of Contents](#table-of-contents)
+- [Installation](#installation)
+- [Running](#running)
+  - [GitHub Codespaces](#github-codespaces)
+  - [Local](#local)
+- [Opening LibreOffice in Vs Code](#opening-libreoffice-in-vs-code)
+- [Starting LibreOffice in the container](#starting-libreoffice-in-the-container)
+- [Other Resources](#other-resources)
+
+<!-- /code_chunk_output -->
+
 
 If you only want to run this project as a GitHub Codespace then you can skip this section and go to [GitHub Codespaces](#github-codespaces).
 
@@ -17,6 +33,8 @@ It is recommended to install the Microsoft [Remote Development](https://marketpl
 Docker must also be configured to use at least 4 cores and 4GB of memory.
 
 Install instructions are out of the scope of this document. See the links above for more information.
+
+[Back to Top](#table-of-contents)
 
 ## Running
 
@@ -56,6 +74,8 @@ After prerequisites are installed you can run this project locally by either clo
 
 Once the project is on your local machine you can open it in Vs Code. You will be prompted to open the project in a container. Click the `Reopen in Container` button. As mentioned above the first time you run this project it will take several minutes to build the container and install the Vs Code extensions.
 
+[Back to Top](#table-of-contents)
+
 ## Opening LibreOffice in Vs Code
 
 After the container is built and the Vs Code extensions are installed you can open LibreOffice in Vs Code by clicking the `Vs Browser` button in the bottom right side of Vs Code.
@@ -65,6 +85,10 @@ After the container is built and the Vs Code extensions are installed you can op
 The container is running a [KasmVNC](https://github.com/kasmtech/KasmVNC) server that is used to display LibreOffice in Vs Code. The server is running on port `3002`. Locally You can connect to the server using `http://localhost:3002`. If you are running as a GitHub Codespace you will need to use the `Ports` tab in the GitHub Codespaces window to connect to the server. Copy the port `3002` url and paste it into Vs Browser.
 
 It is not required to use the Vs Browser to run this project. You can also use your normal web browser to connect. In some cases you will acutally want to use your local web browser instead of the Vs Browser. For example, copy and past you may need to use your local web browser.
+
+[open_writer_in_vs_browser.webm](https://github.com/Amourspirit/live-libreoffice-python/assets/4193389/3aa34ee0-d135-4650-a30a-38fe0b7b673b)
+
+[Back to Top](#table-of-contents)
 
 ## Starting LibreOffice in the container
 
@@ -80,11 +104,15 @@ Note that the server also has a terminal window that can be launched from the me
 
 Of course LibreOffice apps can also be started from python scripts. This can be seen in the examples directory and the hello example in the `app` directory.
 
+[Back to Top](#table-of-contents)
+
 ## Other Resources
 
 - Vs Code [Remote Development FAQ]
 - [About billing for GitHub Codespaces]
 
+
+[Back to Top](#table-of-contents)
 
 [GitHub Docs]:https://docs.github.com/en/codespaces
 [GitHub Codespaces]:https://github.com/codespaces
