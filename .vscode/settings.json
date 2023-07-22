@@ -1,4 +1,10 @@
 {
     "markdown.extension.toc.updateOnSave": false,
-    "markdown-preview-enhanced.previewTheme": "github-dark.css"
+    "markdown-preview-enhanced.previewTheme": "github-dark.css",
+    "spellchecker.ignoreWordsList": [
+        "LibreOffice"
+    ],
+    "cSpell.words": [
+        "gitget"
+    ]
 }

@@ -1,13 +1,44 @@
 - [Command Line Tools](#command-line-tools)
+  - [GitGet](#gitget)
   - [OooDev CLI Help](#ooodev-cli-help)
   - [LO-DEV-SEARCH](#lo-dev-search)
     - [LOAPI](#loapi)
     - [LOPROC](#loproc)
+- [Other Resources](#other-resources)
+
 
 
 ## Command Line Tools
 
 The development environment comes with a few command line tools that are useful for development.
+
+### GitGet
+
+`gitget` is a command line tool that allows you to download folders from GitHub. It is useful for downloading folders from GitHub without having to clone the entire repository.
+
+Starting in our project `example` folder of the root directory of the project.
+
+```bash
+gitget 'https://github.com/Amourspirit/python-ooouno-ex/tree/main/ex/auto/draw/odev_bezier_builder'
+```
+
+Results in:
+
+```text
+A    odev_bezier_builder/README.md
+A    odev_bezier_builder/bezier_builder.py
+A    odev_bezier_builder/start.py
+Checked out revision 550.
+```
+
+```bash
+$ cd odev_bezier_builder/
+$ ls -l
+total 16
+-rw-rw-rw- 1 root root 1029 Jul 20 15:24 README.md
+-rw-rw-rw- 1 root root 6346 Jul 20 15:24 bezier_builder.py
+-rw-rw-rw- 1 root root  757 Jul 20 15:24 start.py
+```
 
 ### OooDev CLI Help
 
@@ -25,7 +56,6 @@ Choose an option (default 1):
 [2],  ooodev.office.write.Write.append_date_time                       - method     - py
 [3],  ooodev.office.write.Write.append_line                            - method     - py
 [4],  ooodev.office.write.Write.append_para                            - method     - py
-
 ```
 
 ### LO-DEV-SEARCH
@@ -53,3 +83,8 @@ See [lo-dev-search] for docs more information.
 [lo-dev-search]:https://pypi.org/project/lo-dev-search/
 
 [OooDev CLI Help]:https://github.com/Amourspirit/python-ooodev-cli-hlp
+
+
+## Other Resources
+
+See: [Console](Console)

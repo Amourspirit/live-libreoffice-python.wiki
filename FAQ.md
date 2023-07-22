@@ -55,35 +55,35 @@ When the development container is started all dependencies in the `pyproject.tom
 
 ## Whats the difference between installing python packages via toml file vs requirements file?
 
-When installing packages via the `devcontainer/app_mode/local_res/req/requirements.txt` (or `macro_mode`) the packages are available to LibreOffice running in the container only. This option is available more for edge cases. The packages are installed into the system's python `site_packages` of the container. Any packages installed in the LibreOffice container are not accessible to your project when it is invoked via the command line or in Vs Code.
-
-Basically the opposite is true when invoking your project from the command line. Any packages installed into the LibreOffice Container is not available when you invoke your project from the command line or Vs Code.
+When installing packages via the `.devcontainer/res/req/requirements.txt` the packages are available to LibreOffice running in the container only. This option is available for cases where you want packages installed into development environment but not part of the `pyproject.toml` file. The packages are installed into the system's python `site_packages` of the container. Any packages installed in the LibreOffice container are not accessible to your project when it is invoked via the command line or in Vs Code.
 
 In short for most projects, all of the dependencies will be managed by  [poetry](https://python-poetry.org/).
 
 Runtime Python Paths (`sys.path`) when python was run from `app/` directory.
+
 ```python
-[
-  '/workspace/libreoffice_python_app/app',
-  '/usr/lib/libreoffice/program',
-  '/workspace/libreoffice_python_app',
-  '/usr/lib/python311.zip',
-  '/usr/lib/python3.11',
-  '/usr/lib/python3.11/lib-dynload',
-  '/workspace/libreoffice_python_app/.venv/lib/python3.11/site-packages'
-]
+['/workspace/libreoffice_python_app/app',
+ '/usr/lib/libreoffice/program',
+ '/workspace/libreoffice_python_app',
+ '/usr/lib/python311.zip',
+ '/usr/lib/python3.11',
+ '/usr/lib/python3.11/lib-dynload',
+ '/workspace/libreoffice_python_app/.venv/lib/python3.11/site-packages',
+ '/usr/lib/python3.11/site-packages']
 ```
 
 Runtime Python Paths for LibreOffice started manually in Development Container.
+
 ```python
-[
-  '/usr/lib/libreoffice/program',
-  '/workspace/libreoffice_python_app',
-  '/usr/lib/python311.zip',
-  '/usr/lib/python3.11',
-  '/usr/lib/python3.11/lib-dynload',
-  '/usr/lib/python3.11/site-packages'
-]
+['/usr/lib/libreoffice/program',
+ '/config',
+ '/usr/lib/python311.zip',
+ '/usr/lib/python3.11',
+ '/usr/lib/python3.11/lib-dynload',
+ '/workspace/libreoffice_python_app/.venv/lib/python3.11/site-packages',
+ '/workspace/libreoffice_python_app',
+ '/usr/lib/python3.11/site-packages',
+ '/usr/lib/libreoffice/share/extensions/apso/python/pythonpath']
 ```
 
 [Back to Top](#table-of-contents)
@@ -103,13 +103,13 @@ When running your project in a GitHub Codespace you can access LibreOffice via t
 
 However in a Codespace the `http://localhost:3002` address will not be directly available.
 
-Codespace automatically creates port forwarding for port `3002` and therefore the `http://localhost:3002` address is not directly available. Instead the LibreOffice browser address is locates in the ports section of the Codespace. If you don't see the ports try the `Ctl+\`` (control backtick) shortcut to open the terminal. The ports section is located at the as a separate tab.
+Codespace automatically creates port forwarding for port `3002` and therefore the `http://localhost:3002` address is not directly available. Instead the LibreOffice browser address is locates in the ports section of the Codespace. If you don't see the ports try the ``Ctl+` `` (control backtick) shortcut to open the terminal. The ports section is located at the as a separate tab.
 
 Find then entry in the ports listed as `LibreOffice http server 3002`, then under the local address column, click the `Open in Browser` link to open LibreOffice in a new browser tab or alternatively copy the address and paste it into the VS browser.
 
 Codespace automatic port forwarding:
 
-![image](https://github.com/Amourspirit/live-libreoffice-python/assets/4193389/4ee161cf-ce30-4619-aa46-5e09ce89fada)
+[![image](https://github.com/Amourspirit/live-libreoffice-python/assets/4193389/4ee161cf-ce30-4619-aa46-5e09ce89fada)](https://user-images.githubusercontent.com/4193389/254753285-4ee161cf-ce30-4619-aa46-5e09ce89fada.png)
 
 If you open up a codespace in VS Code that `http://localhost:3002` address may be be available; However, it it not recommended to use that address because it sometime does not display the LibreOffice window correctly. Instead use the port forwarding address as mentioned above
 
