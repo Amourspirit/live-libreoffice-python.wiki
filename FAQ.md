@@ -5,7 +5,7 @@
 
 - [Table of Contents](#table-of-contents)
 - [How do I install a python package into the LibreOffice Environment?](#how-do-i-install-a-python-package-into-the-libreoffice-environment)
-- [What the macro directory for?](#what-the-macro-directory-for)
+- [What the macro folder for?](#what-the-macro-folder-for)
 - [Why is there a pyproject.toml file?](#why-is-there-a-pyprojecttoml-file)
 - [Whats the difference between installing python packages via toml file vs requirements file?](#whats-the-difference-between-installing-python-packages-via-toml-file-vs-requirements-file)
 - [What is the VS Browser?](#what-is-the-vs-browser)
@@ -13,32 +13,33 @@
 - [Can I run this project outside of a container?](#can-i-run-this-project-outside-of-a-container)
 - [Do I need to install project dependencies locally?](#do-i-need-to-install-project-dependencies-locally)
 - [How do I add an extension to Containerized LibreOffice?](#how-do-i-add-an-extension-to-containerized-libreoffice)
-- [Can I rename the app directory?](#can-i-rename-the-app-directory)
+- [Can I rename the app folder?](#can-i-rename-the-app-folder)
 - [Can I package my project using poetry?](#can-i-package-my-project-using-poetry)
 - [Can I run poetry install on my local machine?](#can-i-run-poetry-install-on-my-local-machine)
 - [How do I run my project?](#how-do-i-run-my-project)
 - [How do I debug my project?](#how-do-i-debug-my-project)
 - [How do I run tests?](#how-do-i-run-tests)
 - [How do I run my project in a GitHub Codespace?](#how-do-i-run-my-project-in-a-github-codespace)
+- [How can I compile my project if I have multiple python files?](#how-can-i-compile-my-project-if-i-have-multiple-python-files)
 - [How do I update the python packages?](#how-do-i-update-the-python-packages)
 
 <!-- /code_chunk_output -->
 
 ## How do I install a python package into the LibreOffice Environment?
 
-Both App Mode and Macro Mode have provisions for installing python packages.
-In the `.devcontainer/app_mode` or `.devcontainer/macro_mode` open the `local_res/req` directory and there a file named `requirements.txt` can be placed.
-Simply add your desired python packages to the requirements text file. Rebuild the container for the new packages to be installed.
+By default there should be a `requirements.txt` file in the `.devcontainer/res/req` folder. This file is used to install packages that are used in the development environment but are not part of your project. If the `requirementst.txt` file does not exist it can be created.
+
+For instance if you want to install the [OOO Development Tools](https://pypi.org/project/ooo-dev-tools/) package into the development environment then you would add `ooo-dev-tools` to the `requirements.txt` file. This will install the package into the development environment but not into your project. This is useful for packages that are used for development but are not part of your project.
 
 [Back to Top](#table-of-contents)
 
-## What the macro directory for?
+## What the macro folder for?
 
-The python files in the `macro` directory are directly available in the LibreOffice Macros. If the macro is edited in Vs Code and then run in LibreOffice the results are immediate. No need to restart LibreOffice to have changes take effect.
+The python files in the `macro` folder are directly available in the LibreOffice Macros. If the macro is edited in Vs Code and then run in LibreOffice the results are immediate. No need to restart LibreOffice to have changes take effect.
 
-The code in the `macro` directory can not be launched from Vs Code. It must be launched from LibreOffice.
+The code in the `macro` folder can not be launched from Vs Code. It must be launched from LibreOffice.
 
-Using the `macro` directory has some limitations. The python files in the `macro` directory are not available to the Vs Code debugger.
+Using the `macro` folder has some limitations. The python files in the `macro` folder are not available to the Vs Code debugger.
 
 [Back to Top](#table-of-contents)
 
@@ -59,7 +60,7 @@ When installing packages via the `.devcontainer/res/req/requirements.txt` the pa
 
 In short for most projects, all of the dependencies will be managed by  [poetry](https://python-poetry.org/).
 
-Runtime Python Paths (`sys.path`) when python was run from `app/` directory.
+Runtime Python Paths (`sys.path`) when python was run from `app/` folder.
 
 ```python
 ['/workspace/libreoffice_python_app/app',
@@ -91,7 +92,7 @@ Runtime Python Paths for LibreOffice started manually in Development Container.
 ## What is the VS Browser?
 
 The [Vs Browser](https://marketplace.visualstudio.com/items?itemName=Phu1237.vs-browser) is an extension for Vs Code. In this case It allows LibreOffice to be run in Vs Code.
-Running LibreOffice inside the Vs Browser extension has some limitations. Some of the features offered by Kasm VNC are not available while running LibreOffice in the VS Browser such as copy and paste. LibreOffice can also be used in a standard browser and there is no dependency on the Vs Browser extension. If you need to access copy and paste then use your normal web browser.
+Running LibreOffice inside the Vs Browser extension has some limitations. Some of the features offered by Kasm VNC are not available while running LibreOffice in the VS Browser such as copy and paste. LibreOffice can also be accessed in a standard browser and there is no dependency on the Vs Browser extension. If you need to access copy and paste then use your normal web browser.
 
 One nice feature of Vs Browser is it also works when running your project in a GitHub Codespace via a web browser.
 
@@ -111,7 +112,7 @@ Codespace automatic port forwarding:
 
 [![image](https://github.com/Amourspirit/live-libreoffice-python/assets/4193389/4ee161cf-ce30-4619-aa46-5e09ce89fada)](https://user-images.githubusercontent.com/4193389/254753285-4ee161cf-ce30-4619-aa46-5e09ce89fada.png)
 
-If you open up a codespace in VS Code that `http://localhost:3002` address may be be available; However, it it not recommended to use that address because it sometime does not display the LibreOffice window correctly. Instead use the port forwarding address as mentioned above
+If you open up a Codespace in VS Code that `http://localhost:3002` address may be be available; However, it it not recommended to use that address because it sometime does not display the LibreOffice window correctly. Instead use the port forwarding address as mentioned above
 
 
 ## Can I run this project outside of a container?
@@ -120,11 +121,11 @@ While this project is set to run in a container with very little configuration i
 Some prerequisites are needed. LibreOffice must be installed on your system.
 On windows this project would need to be run on [WSL2](https://learn.microsoft.com/en-us/windows/wsl/about).
 Poetry must be installed on your system.
-A virtual environment must be created, this can be done by running `poetry install` in the directory of this project (the place where `pyproject.toml` file lives).
+A virtual environment must be created, this can be done by running `poetry install` in the folder of this project (the place where `pyproject.toml` file lives).
 LibreOffice would need to be linked into the virtual environment. A tool such as [oooenv](https://pypi.org/project/oooenv/) can aid in this i.e. `oooenv cmd-link -a`.
 The linking of LibreOffice allows your project to be aware of `uno.py` which is critical when running outside of a development container.
 
-When project is started from development environment ( command line or invoked from VS Code) it will automatically add its virtual environment path to LibreOffice's python path so any dependencies in your virtual environment will automatically be available to LibreOffice.
+When project is started from development environment (command line or invoked from VS Code) it will automatically add its virtual environment path to LibreOffice's python path so any dependencies in your virtual environment will automatically be available to LibreOffice.
 
 If you need to install dependencies directly into LibreOffice see these [guides](https://python-ooo-dev-tools.readthedocs.io/en/latest/guide/index.html) as a reference.
 See Also OOO Development Tools's [Dev Docs](https://python-ooo-dev-tools.readthedocs.io/en/latest/dev_docs/dev_notes.html)
@@ -144,16 +145,16 @@ See also [Can I run poetry install on my local machine?](#can-i-run-poetry-insta
 
 ## How do I add an extension to Containerized LibreOffice?
 
-Extensions ( `oxt` files) placed in the `.devcontainer/res/ext` directory will automatically be installed when the container is built.
+Extensions ( `oxt` files) placed in the `.devcontainer/res/ext` folder will automatically be installed when the container is built.
 See also [LibreOffice Extensions](https://extensions.libreoffice.org/).
 Note some extension may cause minor startup issues. I noticed with the MRI extension LibreOffice sometimes has to be opened a second time before it actually starts. The first time it appeared like it would start but did no. This is only after a fresh rebuild of the container.
 
 [Back to Top](#table-of-contents)
 
-## Can I rename the app directory?
+## Can I rename the app folder?
 
-Yes, the `app` directory can be renamed.
-If you are planing on packaging your project when poetry the `pyproject.toml` also need to have the `packages -> include` name updated to match the new directory name.
+Yes, the `app` folder can be renamed.
+If you are planing on packaging your project when poetry the `pyproject.toml` also need to have the `packages -> include` name updated to match the new folder name.
 
 ```toml
 [tool.poetry]
@@ -169,11 +170,11 @@ packages = [
 
 ## Can I package my project using poetry?
 
-Yes, rename the `app` directory should be renamed to the package name you want for you package,
+Yes, rename the `app` folder should be renamed to the package name you want for you package,
 then update the `[tool.poetry]` section of the `pyproject.toml` to match your project information.
-Running `poetry build` will create a packaged version of your app in a newly created directory named `dist` (excluded from git source control).
+Running `poetry build` will create a packaged version of your app in a newly created folder named `dist` (excluded from git source control).
 Once your poetry is properly configure to publish then you can run `poetry publish` to publish your package to a package index such as [pypi.org](https://pypi.org/).
-See also [Can I rename the app directory?](#can-i-rename-the-app-directory)
+See also [Can I rename the app folder?](#can-i-rename-the-app-folder)
 
 Awesome example:
 
@@ -193,7 +194,7 @@ packages = [
 ## Can I run poetry install on my local machine?
 
 Yes, however, this would only be done if you plan on running the your project outside of the container ( not recommended ).
-When the development container is started it will create it own directory for `.vevn` virtual environment files. This means if a `.venv` directory exist on you local machine it is completely ignored by while the development container is running. Any new packages installed into the development environment (via `poetry add some_package`) will not be reflected outside of the development environment, however, the `pyproject.toml` file changes are reflected. 
+When the development container is started it will create it own folder for `.vevn` virtual environment files. This means if a `.venv` folder exist on you local machine it is completely ignored by while the development container is running. Any new packages installed into the development environment (via `poetry add some_package`) will not be reflected outside of the development environment, however, the `pyproject.toml` file changes are reflected. 
 
 Because the `pyproject.toml` file is reflected in and out of the development it means `poetry install` can be run to ensure all packages are installed in any state.
 
@@ -201,7 +202,16 @@ See also [Do I need to install project dependencies locally?](#do-i-need-to-inst
 
 ## How do I run my project?
 
-...
+If your only running a macro then there is no need to run your project. Just run the macro from LibreOffice. The `macro` folder is directly available to LibreOffice. See [What is the macro folder for?](#what-the-macro-folder-for) section for more information.
+
+If you are running a python script then you can run your project from the command line or from **Vs Code**. Usually the entry point for your project is a file such as `main.py`. In this templete there is the `hello.py` file as an example. This file is located in the `app` folder. If you rename the `app` folder then the entry point will be the folder name you renamed it to.
+
+In the template example the `hello.py` file is the entry point. To run the project from the command line you would run `python ./app/hello.py` on the command line from the root folder of the project. If you are running from Vs Code then with the `hello.py` file open in the editor you can use the `Run` button in the top right corner of Vs Code. This will run the `hello.py` file.
+
+LibreOffice is running in the container and is available to your project.
+LibreOffice can be accessed via the `VS Browser` plugin or vis your normal web browser.
+
+[![image](https://github.com/Amourspirit/live-libreoffice-python/assets/4193389/be6f7245-77b0-4b09-8e4c-dbb28c19bfda)](https://github.com/Amourspirit/live-libreoffice-python/assets/4193389/be6f7245-77b0-4b09-8e4c-dbb28c19bfda)
 
 [Back to Top](#table-of-contents)
 
@@ -224,10 +234,15 @@ See also [Do I need to install project dependencies locally?](#do-i-need-to-inst
 
 [Back to Top](#table-of-contents)
 
+## How can I compile my project if I have multiple python files?
+
+...
+
+[Back to Top](#table-of-contents)
 
 ## How do I update the python packages?
 
-Packages are managed by [poetry](https://python-poetry.org/). To update packages run `poetry update` in the root directory of running container.
+Packages are managed by [poetry](https://python-poetry.org/). To update packages run `poetry update` in the root folder of running container.
 
 ```bash
 (libreoffice python template-py3.11) root ➜ /workspace/libreoffice_python_app (container) 

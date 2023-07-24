@@ -55,7 +55,7 @@ If you don't see a prefixed `(libreoffice python template-py3.11)` then Vs Code 
 
 To run this project as a GitHub Codespace you will need to have a GitHub account.
 
-This project is set up a a template. This means github can create a new repository for you based on this template and/or run it as a GitHub Codespace.
+This project is set up as a template. This means github can create a new repository for you based on this template and/or run it as a GitHub Codespace.
 
 To run this project as a GitHub Codespace click the green `Use this template` button at the top of the page and then click `Open in a Codespace`.
 
