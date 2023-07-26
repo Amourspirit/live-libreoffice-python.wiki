@@ -217,7 +217,19 @@ LibreOffice can be accessed via the `VS Browser` plugin or vis your normal web b
 
 ## How do I debug my project?
 
-...
+Debugging in Vs Code is available for python files in the `app` folder. The `macro` folder is not available to the Vs Code debugger. In order to debug a python file in the `app` folder you must first open the file in the Vs Code editor. Then you can use the `Run` button in the top right corner of Vs Code. This will run the python file in the Vs Code debugger. If you have a breakpoint set then the debugger will stop at the breakpoint.
+
+In some case you may want your script to start LibreOffice and in other cases you may want to start LibreOffice manually and connect to a running instance via `localhost` and `port`.
+
+When a LibreOffice application is started via the launch bar see below it will always be started accepting connections on `host="localhost"` and `port=2002`.
+
+![image](https://github.com/Amourspirit/live-libreoffice-python/assets/4193389/aa3a4936-a7e3-41ae-8660-2b03c53ff92b)
+
+In other case you may start your script that in turn starts LibreOffice and then connects to it. This is the case with the [hello.py] example in the `app` folder that uses [OooDev] to start LibreOffice.
+
+[![image](https://github.com/Amourspirit/live-libreoffice-python/assets/4193389/ededa551-8b25-420a-ac07-8b35881d6a7c)](https://github.com/Amourspirit/live-libreoffice-python/assets/4193389/ededa551-8b25-420a-ac07-8b35881d6a7c)
+
+It is possible to debug macros using the APSO extension; However it is out of the scope of this FAQ. See [APSO](https://extensions.libreoffice.org/en/extensions/show/apso-alternative-script-organizer-for-python) for more information.
 
 [Back to Top](#table-of-contents)
 
@@ -258,3 +270,6 @@ Writing lock file
 ```
 
 [Back to Top](#table-of-contents)
+
+[hello.py]:https://github.com/Amourspirit/live-libreoffice-python/blob/main/app/hello.py
+[OooDev]:https://python-ooo-dev-tools.readthedocs.io/en/latest/
