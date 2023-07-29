@@ -235,14 +235,14 @@ It is possible to debug macros using the APSO extension; However it is out of th
 
 ## How do I run tests?
 
-...
+See: [Testing](./Testing)
 
 [Back to Top](#table-of-contents)
 
 
 ## How do I run my project in a GitHub Codespace?
 
-...
+See [Getting Started - Running](./Getting-Started#running)
 
 [Back to Top](#table-of-contents)
 
