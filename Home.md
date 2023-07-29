@@ -1,4 +1,4 @@
-# Live LibreOffice Python
+## Live LibreOffice Python
 
 Live LibreOffice Python is a complete development environment for creating, debugging and testing python scripts. It leverages the power of [VS Code] and has [LibreOffice] baked in that can be access via the internal web browser or via your local web browser which allows for a much more pleasant and consistent debugging experience.
 
