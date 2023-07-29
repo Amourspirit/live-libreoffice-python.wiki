@@ -272,13 +272,13 @@ Note that the [oooscript] tool requires a [config.json](https://oooscript.readth
 
 Note also that [oooscript] expects there to be an `.env` file in the project root folder (in a container this would be the `/workspace/libreoffice_python_app/` folder). See the [Quick Start](https://oooscript.readthedocs.io/en/latest/oooscript/quick_start.html) for more information.
 
+Note also that each time that `make macro` is run LibreOffice will need to be restarted before the changes will take effect. This is mainly due to multi-script macro need to import other modules. If you are only running a single script macro then restarting LibreOffice is not needed.
+
 [Back to Top](#table-of-contents)
 
 ## How do I update the python packages?
 
 Packages are managed by [poetry](https://python-poetry.org/). To update packages run `poetry update` in the root folder of running container.
-
-Note that each time that `make macro` is run LibreOffice will need to be restarted before the changes will take effect.
 
 ```bash
 (libreoffice python template-py3.11) root ➜ /workspace/libreoffice_python_app (container) 
