@@ -204,9 +204,9 @@ See also [Do I need to install project dependencies locally?](#do-i-need-to-inst
 
 If your only running a macro then there is no need to run your project. Just run the macro from LibreOffice. The `macro` folder is directly available to LibreOffice. See [What is the macro folder for?](#what-the-macro-folder-for) section for more information.
 
-If you are running a python script then you can run your project from the command line or from **Vs Code**. Usually the entry point for your project is a file such as `main.py`. In this templete there is the `hello.py` file as an example. This file is located in the `app` folder. If you rename the `app` folder then the entry point will be the folder name you renamed it to.
+If you are running a python script then you can run your project from the command line or from **Vs Code**. Usually the entry point for your project is a file such as `main.py`. In this templete there is the [hello.py] file as an example. This file is located in the `app` folder. If you rename the `app` folder then the entry point will be the folder name you renamed it to.
 
-In the template example the `hello.py` file is the entry point. To run the project from the command line you would run `python ./app/hello.py` on the command line from the root folder of the project. If you are running from Vs Code then with the `hello.py` file open in the editor you can use the `Run` button in the top right corner of Vs Code. This will run the `hello.py` file.
+In the template example the [hello.py] file is the entry point. To run the project from the command line you would run `python ./app/hello.py` on the command line from the root folder of the project. If you are running from Vs Code then with the [hello.py] file open in the editor you can use the `Run` button in the top right corner of Vs Code. This will run the [hello.py] file.
 
 LibreOffice is running in the container and is available to your project.
 LibreOffice can be accessed via the `VS Browser` plugin or vis your normal web browser.
@@ -248,13 +248,37 @@ It is possible to debug macros using the APSO extension; However it is out of th
 
 ## How can I compile my project if I have multiple python files?
 
-...
+The [Calc Add Range of Data Example](https://github.com/Amourspirit/live-libreoffice-python/blob/main/examples/calc/odev_add_range_data/README.md) demonstrates how to compile a project with multiple python files.
+
+By default LibreOffice does not support multiple python files. The [oooscript] tool will compile your multiple python files into a single python file. This single python file can then be run in LibreOffice. The [oooscript] can also embed the single script into a LibreOffice document such as a Calc spreadsheet.
+
+The [oooscript]  tool is installed in the development container. To use it you must first start the development container. Then you can run the `oooscript` command from the command line or alternatively run the commands from a `Makefile` file as seen in the example.
+
+The `Calc Add Range of Data Example` has a `Makefile` to aid in compiling the script.
+
+```bash
+make macro
+```
+
+The above command will compile the example into `odev_add_range.py` and place it in the `macro` folder. Now the macros can be run from LibreOffice.
+
+```bash
+make build
+```
+
+The above command will compile the example into `odev_add_range.py` and embed the script into `odev_add_range.ods`. The files will be written into the `build/add_range_data/` folder.
+
+Note that the [oooscript] tool requires a [config.json](https://oooscript.readthedocs.io/en/latest/oooscript/config.html) file which is included in the example.
+
+Note also that [oooscript] expects there to be an `.env` file in the project root folder (in a container this would be the `/workspace/libreoffice_python_app/` folder). See the [Quick Start](https://oooscript.readthedocs.io/en/latest/oooscript/quick_start.html) for more information.
 
 [Back to Top](#table-of-contents)
 
 ## How do I update the python packages?
 
 Packages are managed by [poetry](https://python-poetry.org/). To update packages run `poetry update` in the root folder of running container.
+
+Note that each time that `make macro` is run LibreOffice will need to be restarted before the changes will take effect.
 
 ```bash
 (libreoffice python template-py3.11) root ➜ /workspace/libreoffice_python_app (container) 
@@ -273,3 +297,5 @@ Writing lock file
 
 [hello.py]:https://github.com/Amourspirit/live-libreoffice-python/blob/main/app/hello.py
 [OooDev]:https://python-ooo-dev-tools.readthedocs.io/en/latest/
+
+[oooscript]:https://oooscript.readthedocs.io/en/latest/
