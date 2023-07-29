@@ -1,14 +1,15 @@
-## Table of Contents
+## FAQ TOC
 <!-- @import "[TOC]" {cmd="toc" depthFrom=1 depthTo=2 orderedList=false} -->
 
 <!-- code_chunk_output -->
 
-- [Table of Contents](#table-of-contents)
+- [FAQ TOC](#faq-toc)
 - [How do I install a python package into the LibreOffice Environment?](#how-do-i-install-a-python-package-into-the-libreoffice-environment)
 - [What the macro folder for?](#what-the-macro-folder-for)
 - [Why is there a pyproject.toml file?](#why-is-there-a-pyprojecttoml-file)
 - [Whats the difference between installing python packages via toml file vs requirements file?](#whats-the-difference-between-installing-python-packages-via-toml-file-vs-requirements-file)
 - [What is the VS Browser?](#what-is-the-vs-browser)
+- [How do I run my project in a GitHub Codespace?](#how-do-i-run-my-project-in-a-github-codespace)
 - [How do I access the LibreOffice in a GitHub Codespace?](#how-do-i-access-the-libreoffice-in-a-github-codespace)
 - [Can I run this project outside of a container?](#can-i-run-this-project-outside-of-a-container)
 - [Do I need to install project dependencies locally?](#do-i-need-to-install-project-dependencies-locally)
@@ -19,7 +20,6 @@
 - [How do I run my project?](#how-do-i-run-my-project)
 - [How do I debug my project?](#how-do-i-debug-my-project)
 - [How do I run tests?](#how-do-i-run-tests)
-- [How do I run my project in a GitHub Codespace?](#how-do-i-run-my-project-in-a-github-codespace)
 - [How can I compile my project if I have multiple python files?](#how-can-i-compile-my-project-if-i-have-multiple-python-files)
 - [How do I update the python packages?](#how-do-i-update-the-python-packages)
 
@@ -95,6 +95,12 @@ The [Vs Browser](https://marketplace.visualstudio.com/items?itemName=Phu1237.vs-
 Running LibreOffice inside the Vs Browser extension has some limitations. Some of the features offered by Kasm VNC are not available while running LibreOffice in the VS Browser such as copy and paste. LibreOffice can also be accessed in a standard browser and there is no dependency on the Vs Browser extension. If you need to access copy and paste then use your normal web browser.
 
 One nice feature of Vs Browser is it also works when running your project in a GitHub Codespace via a web browser.
+
+[Back to Top](#table-of-contents)
+
+## How do I run my project in a GitHub Codespace?
+
+See [Getting Started - Running](./Getting-Started#running)
 
 [Back to Top](#table-of-contents)
 
@@ -236,13 +242,6 @@ It is possible to debug macros using the APSO extension; However it is out of th
 ## How do I run tests?
 
 See: [Testing](./Testing)
-
-[Back to Top](#table-of-contents)
-
-
-## How do I run my project in a GitHub Codespace?
-
-See [Getting Started - Running](./Getting-Started#running)
 
 [Back to Top](#table-of-contents)
 
