@@ -37,4 +37,4 @@ Also a second terminal can opened and the help can be launched in the developmen
 
 [OooDev CLI Help]:https://github.com/Amourspirit/python-ooodev-cli-hlp
 
-See Also: [Title](Tools)
+See Also: [Tools](Tools)
