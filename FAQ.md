@@ -223,7 +223,9 @@ LibreOffice can be accessed via the `VS Browser` plugin or vis your normal web b
 
 ## How do I debug my project?
 
-Debugging in Vs Code is available for python files in the `app` folder. The `macro` folder is not available to the Vs Code debugger. In order to debug a python file in the `app` folder you must first open the file in the Vs Code editor. Then you can use the `Run` button in the top right corner of Vs Code. This will run the python file in the Vs Code debugger. If you have a breakpoint set then the debugger will stop at the breakpoint.
+Debugging in Vs Code is available for python files in the `app` folder. The `macro` folder is not available to the Vs Code debugger; However, a macro can be debugged if it launched from a python file. For instance the [Calc Add Range of Data Example](https://github.com/Amourspirit/live-libreoffice-python/tree/main/examples/calc/odev_add_range_data) example has a [run.py](https://github.com/Amourspirit/live-libreoffice-python/blob/main/examples/calc/odev_add_range_data/run.py) file that can be launched from Vs Code. This file in turn starts LibreOffice and launches the macro that can be debugged in Vs Code.
+
+In order to debug a python file in the `app` folder you must first open the file in the Vs Code editor. Then you can use the `Run` button in the top right corner of Vs Code. This will run the python file in the Vs Code debugger. If you have a breakpoint set then the debugger will stop at the breakpoint.
 
 In some case you may want your script to start LibreOffice and in other cases you may want to start LibreOffice manually and connect to a running instance via `localhost` and `port`.
 
