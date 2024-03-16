@@ -34,7 +34,9 @@ Tab completion is available in the console. This is useful for exploring the obj
 
 Also a second terminal can opened and the help can be launched in the development environment and the `odh` command line tool can be used from there.
 
-
 [OooDev CLI Help]:https://github.com/Amourspirit/python-ooodev-cli-hlp
 
-See Also: [Tools](Tools)
+See Also:
+
+- [Debug Macros in Vs Code](./Debug-Macros-in-Vs-Code)
+- [Tools](Tools)

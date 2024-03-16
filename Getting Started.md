@@ -110,6 +110,7 @@ Of course LibreOffice apps can also be started from python scripts. This can be 
 
 - Vs Code [Remote Development FAQ]
 - [About billing for GitHub Codespaces]
+- [Debug Macros in Vs Code](./Debug-Macros-in-Vs-Code)
 
 
 [Back to Top](#table-of-contents)

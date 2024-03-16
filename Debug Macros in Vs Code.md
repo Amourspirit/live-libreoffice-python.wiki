@@ -123,17 +123,22 @@ Next, click a button to open a LibreOffice Program, Writer in this case.
 ![LibreOffice Toolbar with mouse over Writer button](https://github.com/Amourspirit/live-libreoffice-python/assets/4193389/b3e0ca34-1615-4783-b6e3-8e88c8564bd7)
 
 This will start the app in the browser window.
-![image](https://github.com/Amourspirit/live-libreoffice-python/assets/4193389/b6489f03-fee0-4056-a2f9-219259a48267)
+
+![LibreOffice running in Web Browser Window](https://github.com/Amourspirit/live-libreoffice-python/assets/4193389/b6489f03-fee0-4056-a2f9-219259a48267)
 
 **Note:**
 
 When running in Codespace (remote Development Container) the URL to connect to LibreOffice will be different.
-To get Remote address:
-Find the Forward address in the PORTS of VS Code. Copy the address that for port `3002` and paste it into the browser window.
-![image](https://github.com/Amourspirit/live-libreoffice-python/assets/4193389/fd459a42-08d3-43a6-bf83-bce10ce7fac2)
 
-Remote URL Connection
-![image](https://github.com/Amourspirit/live-libreoffice-python/assets/4193389/211eaf15-b6ad-49c6-983c-fa69f0491975)
+To get Remote address:
+
+Find the Forward address in the PORTS of VS Code. Copy the address that for port `3002` and paste it into the browser window.
+
+![Getting Port url from VS Code Ports](https://github.com/Amourspirit/live-libreoffice-python/assets/4193389/fd459a42-08d3-43a6-bf83-bce10ce7fac2)
+
+Remote URL Connection.
+
+![LibreOffice running in Remote Connection Web Browser](https://github.com/Amourspirit/live-libreoffice-python/assets/4193389/211eaf15-b6ad-49c6-983c-fa69f0491975)
 
 
 #### Load Console
@@ -154,6 +159,7 @@ This will start a specially configure python console.
 Import `dbs` from macro folder. This will prime the macro for debugging.
 
 Remember the `wait_for_client()` call. When `dbs` is imported it will wait for VS Code to connect before continuing.
+
 ```python
 import debugpy
 
@@ -168,7 +174,7 @@ Run the import line:
 >>> from macro import dbs
 ```
 
-![image](https://github.com/Amourspirit/live-libreoffice-python/assets/4193389/f23dabca-f58f-468b-a54f-2044a344638a)
+![Console From macro import dbs](https://github.com/Amourspirit/live-libreoffice-python/assets/4193389/f23dabca-f58f-468b-a54f-2044a344638a)
 
 Click the Run and Debug button in Vs Code.
 
@@ -286,3 +292,7 @@ console
 
 >>> exit()
 ```
+
+See Also:
+
+- [Console](./Console)
