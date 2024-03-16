@@ -8,7 +8,7 @@
 
 <!-- code_chunk_output -->
 
-- [Debug Macros in VS Code](#debug-macros-in-vs-code)
+- [Debug Macros](#debug-macros)
   - [Prerequisites](#prerequisites)
   - [Getting Started](#getting-started)
   - [Debug Macro](#debug-macro)
