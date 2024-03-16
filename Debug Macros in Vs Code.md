@@ -154,6 +154,8 @@ This will start a specially configure python console.
 
 ![Console started in VS Code Terminal](https://github.com/Amourspirit/live-libreoffice-python/assets/4193389/b62ccfb4-2dfc-481e-aad2-c5e54da38b40)
 
+See Also: [Console](./Console)
+
 #### Import
 
 Import `dbs` from macro folder. This will prime the macro for debugging.
@@ -237,6 +239,7 @@ This will terminate the python session and stop Vs Code Debugging session.
 
 The debugger can be turned on and off while the `dbs` script is running.
 To turn off debugging use `Shift + F5`  keys or the toolbar.
+
 ![disconnect debugger](https://github.com/Amourspirit/live-libreoffice-python/assets/4193389/485c313f-9eb9-40b0-b2ca-7469b38e5e30)
 
 To turn on use `F5` key.
@@ -293,6 +296,7 @@ console
 >>> exit()
 ```
 
-See Also:
+### See Also
 
 - [Console](./Console)
+- [Debug Macros in Terminal](./Debug-Macros-in-Terminal)
