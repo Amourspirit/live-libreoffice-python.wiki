@@ -154,6 +154,7 @@ A better option is to [Debug Macros in Vs Code](./Debug-Macros-in-Vs-Code) in mo
 
 - [Debug Macros in Vs Code](./Debug-Macros-in-Vs-Code)
 - [Console](./Console)
+- [Linux Linking Paths for Development](https://python-ooo-dev-tools.readthedocs.io/en/latest/guide/virtual_env/linux_linking_paths.html)
 - [pdb]
 - [pdbpp]
 
