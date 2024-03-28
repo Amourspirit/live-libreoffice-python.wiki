@@ -301,3 +301,4 @@ console
 - [Console](./Console)
 - [Debug Macros in Terminal](./Debug-Macros-in-Terminal)
 - [Linux Linking Paths for Development](https://python-ooo-dev-tools.readthedocs.io/en/latest/guide/virtual_env/linux_linking_paths.html)
+- [Guide on embedding python macros in a LibreOffice Document](https://python-ooo-dev-tools.readthedocs.io/en/latest/guide/embed_python.html)
